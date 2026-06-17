@@ -1,0 +1,32 @@
+.status-card h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.status-grid > div {
+  min-width: 0;
+}
+
+.status-card p {
+  margin: 0;
+  color: rgba(249, 243, 234, 0.8);
+  overflow-wrap: anywhere;
+}
+
+.status-card .secondary-button {
+  width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .status-card {
+    gap: 14px;
+  }
+
+  .status-card h2,
+  .status-card p,
+  .status-grid {
+    text-align: center;
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "project": "halachic-measurement-converter",
+  "version": "1.1.0",
+  "status": "MVP with expanded table mapping",
+  "note": "Educational portfolio data. Numeric halachic usage must be verified with a competent authority. Entries marked needsVerification were mapped from visible TIF table structure but were not fully OCR-verified.",
+  "sourceMapping": {
+    "sourceFolder": "documents/SOURCE_UPLOAD_NOT_INDEXED/original-tif",
+    "readyDocument": "documents/READY/halachic-measurements-knowledge.md",
+    "coverage": [
+      {
+        "sourceFile": "uploaded-page-01.tif",
+        "topic": "Length measures by halachic opinion",
+        "mappedTo": ["lengthUnits"],
+        "status": "partially-verified"
+      },
+      {
+        "sourceFile": "uploaded-page-02.tif",
+        "topic": "Volume measures by halachic opinion",
+        "mappedTo": ["volumeUnits"],
+        "status": "partially-verified"
+      },
+      {
+        "sourceFile": "uploaded-page-03.tif",
+        "topic": "Volume unit ratios",
+        "mappedTo": ["volumeUnits"],
+        "status": "verified-for-core-ratios"
+      },
+      {
+        "sourceFile": "uploaded-page-04.tif",
+        "topic": "Area measures",
+        "mappedTo": ["areaUnits"],
+        "status": "partially-verified"
+      },
+      {
+        "sourceFile": "uploaded-page-05.tif",
+        "topic": "Small length/volume reference table",
+        "mappedTo": ["lengthUnits", "volumeUnits"],
+        "status": "partially-verified"
+      },
+      {
+        "sourceFile": "uploaded-page-06.tif",
+        "topic": "Weight unit ratios",
+        "mappedTo": ["weightUnits"],
+        "status": "verified-for-core-ratios"
+      },
+      {
+        "sourceFile": "uploaded-page-07.tif",
+        "topic": "Weight/area values by opinion",
+        "mappedTo": ["weightUnits", "areaUnits"],
+        "status": "partially-verified"
+      }
+    ]
+  },
+  "authorities": [
+    "רבי חיים נאה",
+    "חזון איש",
+    "רמבם",
+    "אגרות משה",
+    "צלח",
+    "חתם סופר"
+  ],
+  "lengthUnits": [
+    {
+      "id": "etzba",
+      "hebrewName": "אצבע",
+      "plural": "אצבעות",
+      "dimension": "length",
+      "unit": "cm",
+      "aliases": ["אצבע", "אצבעות"],
+      "values": {
+        "רבי חיים נאה": 2,
+        "חזון איש": 2.4,
+        "רמבם": null,
+        "אגרות משה": null,
+        "צלח": null,
+        "חתם סופר": null
+      },
+      "sourceFiles": ["uploaded-page-01.tif", "uploaded-page-05.tif"],
+      "needsVerification": ["רמבם", "אגרות משה", "צלח", "חתם סופר"]
+    },
+    {
+      "id": "tefach",
+      "hebrewName": "טפח",
+      "plural": "טפחים",
+      "dimension": "length",
+      "unit": "cm",
+      "aliases": ["טפח", "טפחים"],
+      "values": {
+        "רבי חיים נאה": 8,
+        "חזון איש": 9.6,
+        "רמבם": null,
+        "אגרות משה": null,
+        "צלח": null,
+        "חתם סופר": null
+      },
+      "sourceFiles": ["uploaded-page-01.tif", "uploaded-page-05.tif"],
+      "needsVerification": ["רמבם", "אגרות משה", "צלח", "חתם סופר"]
+    },
+    {
+      "id": "zeret",
+      "hebrewName": "זרת",
+      "plural": "זרתות",
+      "dimension": "length",
+      "unit": "cm",
+      "aliases": ["זרת", "זרתות"],
+      "derivedFrom": { "unitId": "tefach", "multiplier": 3 },
+      "sourceFiles": ["uploaded-page-01.tif", "uploaded-page-05.tif"]
+    },
+    {
+      "id": "amah",
+      "hebrewName": "אמה",
+      "plural": "אמות",
+      "dimension": "length",
+      "unit": "cm",
+      "aliases": ["אמה", "אמות"],
+      "values": {
+        "רבי חיים נאה": 48,
+        "חזון איש": 57.6,
+        "רמבם": null,
+        "אגרות משה": null,
+        "צלח": null,
+        "חתם סופר": null
+      },
+      "sourceFiles": ["uploaded-page-01.tif", "uploaded-page-05.tif"],
+      "needsVerification": ["רמבם", "אגרות משה", "צלח", "חתם סופר"]
+    },
+    {
+      "id": "kaneh",
+      "hebrewName": "קנה",
+      "plural": "קנים",
+      "dimension": "length",
+      "unit": "cm",
+      "aliases": ["קנה", "קנים"],
+      "derivedFrom": { "unitId": "amah", "multiplier": 6 },
+      "sourceFiles": ["uploaded-page-01.tif"]
+    },
+    {
+      "id": "mil",
+      "hebrewName": "מיל",
+      "plural": "מילים",
+      "dimension": "length",
+      "unit": "cm",
+      "aliases": ["מיל", "מילים"],
+      "derivedFrom": { "unitId": "amah", "multiplier": 2000 },
+      "sourceFiles": ["uploaded-page-01.tif", "uploaded-page-05.tif"]
+    },
+    {
+      "id": "parsa",
+      "hebrewName": "פרסה",
+      "plural": "פרסאות",
+      "dimension": "length",
+      "unit": "cm",
+      "aliases": ["פרסה", "פרסאות"],
+      "derivedFrom": { "unitId": "mil", "multiplier": 4 },
+      "sourceFiles": ["uploaded-page-01.tif", "uploaded-page-05.tif"]
+    }
+  ],
+  "volumeUnits": [
+    {
+      "id": "reviit",
+      "hebrewName": "רביעית",
+      "plural": "רביעיות",
+      "dimension": "volume",
+      "baseUnit": "kav",
+      "valueInKav": 0.0625,
+      "aliases": ["רביעית", "רביעיות"],
+      "sourceFiles": ["uploaded-page-02.tif", "uploaded-page-03.tif"]
+    },
+    {
+      "id": "log",
+      "hebrewName": "לוג",
+      "plural": "לוגים",
+      "dimension": "volume",
+      "baseUnit": "kav",
+      "valueInKav": 0.25,
+      "aliases": ["לוג", "לוגים"],
+      "sourceFiles": ["uploaded-page-02.tif", "uploaded-page-03.tif"]
+    },
+    {
+      "id": "kav",
+      "hebrewName": "קב",
+      "plural": "קבים",
+      "dimension": "volume",
+      "baseUnit": "kav",
+      "valueInKav": 1,
+      "aliases": ["קב", "קבים", "קבין"],
+      "sourceFiles": ["uploaded-page-02.tif", "uploaded-page-03.tif", "uploaded-page-05.tif"]
+    },
+    {
+      "id": "issaron",
+      "hebrewName": "עשרון",
+      "plural": "עשרונים",
+      "dimension": "volume",
+      "baseUnit": "kav",
+      "valueInKav": 1.8,
+      "aliases": ["עשרון", "עשרונים"],
+      "sourceFiles": ["uploaded-page-02.tif", "uploaded-page-03.tif"]
+    },
+    {
+      "id": "hin",
+      "hebrewName": "הין",
+      "plural": "הינים",
+      "dimension": "volume",
+      "baseUnit": "kav",
+      "valueInKav": 3,
+      "aliases": ["הין", "הינים"],
+      "sourceFiles": ["uploaded-page-02.tif", "uploaded-page-03.tif"]
+    },
+    {
+      "id": "seah",
+      "hebrewName": "סאה",
+      "plural": "סאין",
+      "dimension": "volume",
+      "baseUnit": "kav",
+      "valueInKav": 6,
+      "aliases": ["סאה", "סאין"],
+      "sourceFiles": ["uploaded-page-02.tif", "uploaded-page-03.tif"]
+    },
+    {
+      "id": "eifah",
+      "hebrewName": "איפה",
+      "plural": "איפות",
+      "dimension": "volume",
+      "baseUnit": "kav",
+      "valueInKav": 18,
+      "aliases": ["איפה", "איפות"],
+      "sourceFiles": ["uploaded-page-02.tif", "uploaded-page-03.tif"]
+    },
+    {
+      "id": "letech",
+      "hebrewName": "לתך",
+      "plural": "לתכין",
+      "dimension": "volume",
+      "baseUnit": "kav",
+      "valueInKav": 90,
+      "aliases": ["לתך", "לתכין"],
+      "sourceFiles": ["uploaded-page-02.tif", "uploaded-page-03.tif"]
+    },
+    {
+      "id": "kor",
+      "hebrewName": "כור",
+      "plural": "כורים",
+      "dimension": "volume",
+      "baseUnit": "kav",
+      "valueInKav": 180,
+      "aliases": ["כור", "כורים"],
+      "sourceFiles": ["uploaded-page-02.tif", "uploaded-page-03.tif"]
+    }
+  ],
+  "areaUnits": [
+    {
+      "id": "beit-rova",
+      "hebrewName": "בית רובע",
+      "plural": "בתי רובע",
+      "dimension": "area",
+      "baseUnit": "beit-seah",
+      "valueInBeitSeah": 0.0416666667,
+      "aliases": ["בית רובע", "בתי רובע"],
+      "sourceFiles": ["uploaded-page-04.tif", "uploaded-page-07.tif"]
+    },
+    {
+      "id": "beit-kav",
+      "hebrewName": "בית קב",
+      "plural": "בתי קב",
+      "dimension": "area",
+      "baseUnit": "beit-seah",
+      "valueInBeitSeah": 0.1666666667,
+      "aliases": ["בית קב", "בתי קב"],
+      "sourceFiles": ["uploaded-page-04.tif", "uploaded-page-07.tif"]
+    },
+    {
+      "id": "beit-seah",
+      "hebrewName": "בית סאה",
+      "plural": "בתי סאה",
+      "dimension": "area",
+      "baseUnit": "beit-seah",
+      "valueInBeitSeah": 1,
+      "aliases": ["בית סאה", "בתי סאה"],
+      "sourceFiles": ["uploaded-page-04.tif", "uploaded-page-07.tif"]
+    },
+    {
+      "id": "beit-saatayim",
+      "hebrewName": "בית סאתיים",
+      "plural": "בתי סאתיים",
+      "dimension": "area",
+      "baseUnit": "beit-seah",
+      "valueInBeitSeah": 2,
+      "aliases": ["בית סאתיים", "בתי סאתיים"],
+      "sourceFiles": ["uploaded-page-04.tif", "uploaded-page-07.tif"]
+    },
+    {
+      "id": "beit-letech",
+      "hebrewName": "בית לתך",
+      "plural": "בתי לתך",
+      "dimension": "area",
+      "baseUnit": "beit-seah",
+      "valueInBeitSeah": 15,
+      "aliases": ["בית לתך", "בתי לתך"],
+      "sourceFiles": ["uploaded-page-04.tif", "uploaded-page-07.tif"]
+    },
+    {
+      "id": "beit-kor",
+      "hebrewName": "בית כור",
+      "plural": "בתי כור",
+      "dimension": "area",
+      "baseUnit": "beit-seah",
+      "valueInBeitSeah": 30,
+      "aliases": ["בית כור", "בתי כור"],
+      "sourceFiles": ["uploaded-page-04.tif", "uploaded-page-07.tif"]
+    }
+  ],
+  "weightUnits": [
+    {
+      "id": "dinar",
+      "hebrewName": "דינר",
+      "plural": "דינרים",
+      "dimension": "weight",
+      "baseUnit": "sela",
+      "valueInSela": 0.25,
+      "aliases": ["דינר", "דינרים"],
+      "sourceFiles": ["uploaded-page-06.tif"]
+    },
+    {
+      "id": "shekel",
+      "hebrewName": "שקל",
+      "plural": "שקלים",
+      "dimension": "weight",
+      "baseUnit": "sela",
+      "valueInSela": 0.5,
+      "aliases": ["שקל", "שקלים"],
+      "sourceFiles": ["uploaded-page-06.tif"],
+      "needsVerification": true
+    },
+    {
+      "id": "sela",
+      "hebrewName": "סלע",
+      "plural": "סלעים",
+      "dimension": "weight",
+      "baseUnit": "sela",
+      "valueInSela": 1,
+      "aliases": ["סלע", "סלעים"],
+      "sourceFiles": ["uploaded-page-06.tif"]
+    },
+    {
+      "id": "maneh",
+      "hebrewName": "מנה",
+      "plural": "מנות",
+      "dimension": "weight",
+      "baseUnit": "sela",
+      "valueInSela": 25,
+      "aliases": ["מנה", "מנות"],
+      "sourceFiles": ["uploaded-page-06.tif"]
+    },
+    {
+      "id": "kikar",
+      "hebrewName": "כיכר",
+      "plural": "כיכרות",
+      "dimension": "weight",
+      "baseUnit": "sela",
+      "valueInSela": 1500,
+      "aliases": ["כיכר", "כיכרות"],
+      "sourceFiles": ["uploaded-page-06.tif"]
+    },
+    {
+      "id": "kantar",
+      "hebrewName": "קנטר",
+      "plural": "קנטרים",
+      "dimension": "weight",
+      "baseUnit": "sela",
+      "valueInSela": null,
+      "aliases": ["קנטר", "קנטרים"],
+      "sourceFiles": ["uploaded-page-06.tif"],
+      "needsVerification": true
+    }
+  ],
+  "examples": [
+    { "query": "כמה זה 3 אמות לפי חזון איש?", "expected": "172.8 ס\"מ" },
+    { "query": "כמה טפחים יש באמה?", "expected": "6 טפחים" },
+    { "query": "כמה קבים יש בסאה?", "expected": "6 קבים" },
+    { "query": "כמה רביעיות יש בלוג?", "expected": "4 רביעיות" },
+    { "query": "כמה בתי קב יש בבית סאה?", "expected": "6 בתי קב" },
+    { "query": "כמה דינרים יש בסלע?", "expected": "4 דינרים" }
+  ]
+}

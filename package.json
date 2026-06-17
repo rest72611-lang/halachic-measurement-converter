@@ -1,0 +1,58 @@
+{
+  "name": "halachic-measurement-converter",
+  "version": "1.1.0",
+  "description": "Full-stack halachic units converter with structured measurement data, direct calculation logic and optional RAG explanations.",
+  "type": "module",
+  "main": "dist/backend/app.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "tsx watch Backend/src/app.ts",
+    "dev:frontend": "vite",
+    "clean": "node -e \"const fs=require('fs'); ['dist'].forEach((dir)=>fs.rmSync(dir,{recursive:true,force:true}));\"",
+    "build:frontend": "vite build",
+    "build": "npm run clean && tsc && npm run build:frontend",
+    "start": "node dist/backend/app.js",
+    "typecheck": "tsc --noEmit",
+    "ingest": "tsx scripts/ingest-documents.ts",
+    "ingest:ready": "tsx scripts/ingest-documents.ts ./documents/READY"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@llamaindex/openai": "^0.4.22",
+    "@llamaindex/readers": "^3.1.21",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "express": "^4.21.2",
+    "llamaindex": "^0.12.1",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.14.2",
+    "vite": "^8.0.9"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.1",
+    "concurrently": "^9.0.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3"
+  },
+  "keywords": [
+    "halachic-measurements",
+    "converter",
+    "rag",
+    "ai",
+    "openai",
+    "llamaindex",
+    "typescript",
+    "nodejs",
+    "express",
+    "react",
+    "hebrew",
+    "fullstack"
+  ],
+  "author": "Arie Steinberg",
+  "license": "MIT"
+}

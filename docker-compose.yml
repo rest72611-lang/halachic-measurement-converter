@@ -1,0 +1,12 @@
+services:
+  rag-app:
+    build: .
+    container_name: halachic-rag-assistant
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./documents:/app/documents
+    restart: unless-stopped

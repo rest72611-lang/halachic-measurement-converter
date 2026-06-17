@@ -1,0 +1,88 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.sidebar {
+  padding: 32px 24px;
+  background: rgba(78, 56, 34, 0.92);
+  color: #f9f3ea;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.status-card {
+  background: rgba(255, 248, 238, 0.09);
+  border: 1px solid rgba(255, 248, 238, 0.14);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-card.muted {
+  margin-top: auto;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.status-grid span {
+  display: block;
+  font-size: 0.82rem;
+  color: rgba(249, 243, 234, 0.72);
+}
+
+.status-grid strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.content {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 24px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    padding: 20px 16px;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .status-card {
+    border-radius: 18px;
+    padding: 16px;
+  }
+
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+}

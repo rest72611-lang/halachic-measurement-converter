@@ -1,0 +1,20 @@
+.Header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.15;
+}
+
+.Header p {
+  margin: 8px 0 0;
+  color: rgba(249, 243, 234, 0.8);
+}
+
+@media (max-width: 640px) {
+  .Header {
+    text-align: center;
+  }
+
+  .Header h1 {
+    font-size: 2rem;
+  }
+}

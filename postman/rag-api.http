@@ -1,0 +1,63 @@
+### Health
+GET http://localhost:3001/health
+
+### Direct conversion: length by authority
+POST http://localhost:3001/query
+Content-Type: application/json
+
+{
+  "query": "כמה זה 3 אמות לפי חזון איש?",
+  "topK": 5
+}
+
+### Direct conversion: internal length ratio
+POST http://localhost:3001/query
+Content-Type: application/json
+
+{
+  "query": "כמה טפחים יש באמה?",
+  "topK": 5
+}
+
+### Direct conversion: volume ratio
+POST http://localhost:3001/query
+Content-Type: application/json
+
+{
+  "query": "כמה קבים יש בסאה?",
+  "topK": 5
+}
+
+### Ingest structured JSON documents for RAG layer
+POST http://localhost:3001/documents
+Content-Type: application/json
+
+{
+  "documents": [
+    {
+      "id": "amah-hazon-ish",
+      "text": "נושא: אמה\nשיטה: חזון איש\nערך: 57.6 ס״מ\nכלל: 1 אמה = 6 טפחים.",
+      "metadata": {
+        "topic": "אמה",
+        "authority": "חזון איש"
+      }
+    }
+  ]
+}
+
+### Ingest local Markdown/text directory for RAG layer
+POST http://localhost:3001/documents/directory
+Content-Type: application/json
+
+{
+  "directoryPath": "./documents/READY"
+}
+
+### RAG-style explanation question
+POST http://localhost:3001/query
+Content-Type: application/json
+
+{
+  "query": "מה ההבדל בין אמה לפי חזון איש לבין אמה לפי רבי חיים נאה?",
+  "topK": 5
+}
